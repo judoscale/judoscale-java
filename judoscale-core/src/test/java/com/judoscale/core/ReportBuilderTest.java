@@ -1,7 +1,9 @@
 package com.judoscale.core;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
+import java.lang.management.ManagementFactory;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Collections;
@@ -32,6 +34,16 @@ class ReportBuilderTest {
         assertThat(json).contains("\"judoscale-test\"");
         assertThat(json).contains("\"adapter_version\":\"1.0.0\"");
         assertThat(json).contains("\"runtime_version\":\"3.2.1\"");
+    }
+
+    @Test
+    void buildReportJsonIncludesBootedAtMetadata() throws Exception {
+        String json = ReportBuilder.buildReportJson(Collections.emptyList(), Collections.singletonList(TEST_ADAPTER), "web.1");
+
+        long bootedAt = new ObjectMapper().readTree(json).path("metadata").path("booted_at").asLong();
+        assertThat(bootedAt)
+            .isEqualTo(ManagementFactory.getRuntimeMXBean().getStartTime() / 1000)
+            .isLessThanOrEqualTo(Instant.now().getEpochSecond());
     }
 
     @Test
