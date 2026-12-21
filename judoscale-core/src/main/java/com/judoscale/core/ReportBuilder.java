@@ -62,6 +62,10 @@ public final class ReportBuilder {
         }
         root.set("adapters", adaptersNode);
 
+        ObjectNode metadataNode = objectMapper.createObjectNode();
+        metadataNode.put("booted_at", getBootedAt());
+        root.set("metadata", metadataNode);
+
         try {
             return objectMapper.writeValueAsString(root);
         } catch (JsonProcessingException e) {
@@ -82,6 +86,15 @@ public final class ReportBuilder {
         } catch (NumberFormatException e) {
             return -1;
         }
+    }
+
+    /**
+     * Gets the JVM start time as Unix seconds.
+     *
+     * @return the time this process booted
+     */
+    private static long getBootedAt() {
+        return ManagementFactory.getRuntimeMXBean().getStartTime() / 1000;
     }
 
     /**

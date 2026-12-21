@@ -32,6 +32,9 @@ class ReportBuilderTest {
         assertThat(json).contains("\"judoscale-test\"");
         assertThat(json).contains("\"adapter_version\":\"1.0.0\"");
         assertThat(json).contains("\"runtime_version\":\"3.2.1\"");
+
+        long bootedAt = java.lang.management.ManagementFactory.getRuntimeMXBean().getStartTime() / 1000;
+        assertThat(json).contains("\"metadata\":{\"booted_at\":" + bootedAt + "}");
     }
 
     @Test
