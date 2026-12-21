@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.7](https://github.com/judoscale/judoscale-java/compare/judoscale-java-v0.1.6...judoscale-java-v0.1.7) (2026-12-21)
+
+
+### Bug Fixes
+
+* include booted_at metadata with every report ([#14](https://github.com/judoscale/judoscale-java/issues/14)) ([6a68ad2](https://github.com/judoscale/judoscale-java/commit/6a68ad2859e82b7463b7c059e31e2b2da757ce82))
+
 ## [0.1.6](https://github.com/judoscale/judoscale-java/compare/judoscale-java-v0.1.5...judoscale-java-v0.1.6) (2026-03-05)
 
 
